@@ -1,6 +1,6 @@
 # vslam
 
-Simple-but-not-trivial sparse monocular visual SLAM for recorded video. The primary workflow is: record on an iPhone, transfer the clip with LocalSend, and run offline replay on the Linux laptop to build a sparse 3D map relative to the starting camera pose. The frame-source/engine boundary is kept reusable for a future live webcam mode.
+Simple-but-not-trivial sparse monocular visual SLAM for recorded video. The primary workflow is: record on an iPhone, then run offline replay on the Linux laptop to build a sparse 3D map relative to the starting camera pose. The frame-source/engine boundary is kept reusable for a future live webcam mode.
 
 **Monocular limitations:** scale is arbitrary (the first tracked baseline is normalized to 1), the world origin is the first tracked frame, there is no gravity/up-axis alignment, and the map is sparse. Loop closure reduces drift but does not provide metric accuracy.
 
@@ -24,7 +24,7 @@ uv run vslam --version
 
 ## Quick start
 
-### 1. Record and transfer
+### 1. Record a video
 
 Record with the iPhone Camera app using:
 
@@ -35,7 +35,7 @@ Record with the iPhone Camera app using:
 - locked AE/AF, good lighting, textured scene
 - slow, smooth motion with translation and rotation; revisit the starting area within 30-90 s for loop closure
 
-Transfer the video to the Linux laptop with LocalSend. Use the resulting path, for example `~/Downloads/IMG_1234.MOV`.
+Copy the video to the Linux laptop if needed, then use its path, for example `~/Downloads/IMG_1234.MOV`.
 
 ### 2. Probe the video
 
