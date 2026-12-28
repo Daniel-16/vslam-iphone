@@ -15,7 +15,7 @@ Author and maintainer: **Daniel Toba**. Released under the [MIT License](LICENSE
 ## Install
 
 ```bash
-cd ~/Documents/simple-visual-SLAM
+cd path/to/simple-visual-SLAM
 uv sync
 uv run vslam --version
 ```
@@ -35,12 +35,12 @@ Record with the iPhone Camera app using:
 - locked AE/AF, good lighting, textured scene
 - slow, smooth motion with translation and rotation; revisit the starting area within 30-90 s for loop closure
 
-Copy the video to the Linux laptop if needed, then use its path, for example `~/Downloads/IMG_1234.MOV`.
+Copy the video to the Linux laptop if needed, then use its path, for example `path/to/video.MOV`.
 
 ### 2. Probe the video
 
 ```bash
-uv run vslam probe ~/Downloads/IMG_1234.MOV
+uv run vslam probe path/to/video.MOV
 ```
 
 The probe reports codec, bit depth, frame rate, resolution, rotation metadata, duration, and warnings.
@@ -50,7 +50,7 @@ The probe reports codec, bit depth, frame rate, resolution, rotation metadata, d
 `prepare` is optional. It is recommended when `probe` warns about HEVC/HDR/VFR/rotation or decoding issues. It applies rotation metadata, converts to 8-bit H.264/yuv420p, and writes CFR output using bundled `ffmpeg`:
 
 ```bash
-uv run vslam prepare ~/Downloads/IMG_1234.MOV -o data/room1.mp4 --fps 30
+uv run vslam prepare path/to/video.MOV -o data/room1.mp4 --fps 30
 uv run vslam probe data/room1.mp4
 ```
 
@@ -89,7 +89,7 @@ Then run the full clip without `--max-frames`/`--no-video`. You can also run dir
 
 ```bash
 uv run vslam run \
-  --video ~/Downloads/IMG_1234.MOV \
+  --video path/to/video.MOV \
   --approx-fov-deg 43 \
   --out runs/room1
 ```
@@ -100,13 +100,13 @@ Calibration gives more accurate intrinsics. Use a flat printed checkerboard with
 
 ```bash
 uv run vslam calibrate \
-  --video ~/Downloads/checkerboard.MOV \
+  --video path/to/checkerboard.MOV \
   --pattern 9x6 \
   --square-mm 25 \
   --output profiles/iphone16pro-1080p30.json
 
 uv run vslam run \
-  --video ~/Downloads/IMG_1234.MOV \
+  --video path/to/video.MOV \
   --calibration profiles/iphone16pro-1080p30.json \
   --out runs/room1
 ```
